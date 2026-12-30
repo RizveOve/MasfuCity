@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Masfu City">
+<meta name="theme-color" content="#0f4f4a">
+<title>Masfu City · মাসফু সিটি</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/hud.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="touch"></div>
+<div id="stick"><div id="knob"></div></div>
+
+<div id="hud" class="hidden">
+  <button id="mapbox" aria-label="Open map"><canvas id="minimap" width="300" height="240"></canvas></button>
+  <div id="coins" class="plaque"><span class="taka">৳</span><span id="coinsValue">0</span></div>
+  <button id="menuBtn" class="plaque" aria-label="Menu">☰</button>
+  <div id="arrow" class="hidden">
+    <svg id="arrowSvg" viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
+      <path d="M32 3 56 34 41 30 41 46 32 60 23 46 23 30 8 34Z" fill="#ffd23f" stroke="#8c1c1c" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="32" cy="29" rx="7" ry="10" fill="#0f7a6a"/><ellipse cx="32" cy="31" rx="3.5" ry="5" fill="#1d3f8f"/>
+    </svg>
+    <div id="arrowDist" class="chiplet"></div>
+  </div>
+  <div id="objective" class="plaque hidden"><b id="objTitle"></b><span id="objText"></span><em id="objTimer"></em></div>
+  <div id="meter" class="hidden"><span id="meterLabel"></span><div class="track"><div id="meterFill"></div></div></div>
+  <button id="prompt" class="plaque hidden"></button>
+  <div id="toast" class="plaque hidden"></div>
+  <div id="banner" class="hidden"><h2 id="bannerTitle"></h2><p id="bannerSub"></p></div>
+  <div id="speed" class="plaque hidden"><b id="speedValue">0</b><small>km/h</small><span id="speedName"></span></div>
+
+  <div id="pads">
+    <button class="pad horn" data-btn="horn">📯<small>HORN</small></button>
+    <button class="pad use" data-btn="use"><span class="ico">🚪</span><small id="useLabel">ENTER</small></button>
+    <button class="pad brake" data-btn="brake">⏹<small>BRAKE</small></button>
+    <button class="pad gas" data-btn="gas">▲<small id="gasLabel">GAS</small></button>
+  </div>
+</div>
+
+<div id="menu" class="hidden">
+  <div class="sheet">
+    <nav>
+      <button data-tab="missions">Missions</button><button data-tab="garage">Garage</button><button data-tab="map">Map</button><button data-tab="settings">Settings</button>
+      <button id="menuClose" aria-label="Close">✕</button>
+    </nav>
+    <div id="menuBody" class="scroll"></div>
+  </div>
+</div>
+
+<div id="loading">
+  <div class="card">
+    <div class="flower">✿</div>
+    <h1>মাসফু সিটি</h1>
+    <h2>MASFU CITY</h2>
+    <p>Restore your uncle’s garage, one ride at a time.</p>
+    <div class="track"><div id="loadFill"></div></div>
+    <p id="loadText">Loading…</p>
+    <button id="playBtn" class="hidden">শুরু করো · Tap to start</button>
+  </div>
+</div>
+
+<div id="rotate"><div>⟳</div><p>Turn your device sideways<br>ফোনটি আড়াআড়ি ধরুন</p></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
